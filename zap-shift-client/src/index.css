@@ -1,0 +1,40 @@
+ @import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+ @import "tailwindcss";
+ @plugin "daisyui" {
+  themes: light --default, dark --prefersdark;
+ }
+
+*{
+  font-family: "Urbanist", sans-serif;
+  font-optical-sizing: auto;
+}
+@layer components {
+  .active{
+    @apply dark:text-gray-200 text-gray-600
+  }
+  .input-field{
+    @apply w-full p-2 border focus:outline-1 focus:border-primary outline-offset-2 focus:outline-primary rounded
+  }
+  .input-file{
+    @apply w-full hover:border-dashed rounded p-2 cursor-pointer transition 
+    hover:bg-primary/20
+  }
+  .custom-radio{
+    @apply appearance-none 
+          h-5 w-5 
+          border-4 border-gray-300 
+          checked:border-primary
+          hover:border-primary
+          rounded-full
+          transition-all
+          cursor-pointer
+  }
+}
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  --color-primary: #CAEB66;
+  --color-secondary: #03373D;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
